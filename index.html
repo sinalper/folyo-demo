@@ -1,90 +1,47 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title id="t">PomSurvey demo</title>
-<style>
-:root{color-scheme:light dark;--bg:#f4efe8;--fg:#221a1c;--card:#fff;--line:#d9ccc4;--accent:#8e0b22;--on-accent:#fff;--err:#b42318;--seed:#d9443a;--seed2:#e5594e}
-@media (prefers-color-scheme:dark){:root{--bg:#17120f;--fg:#f3ebec;--card:#211a1b;--line:#4a3c3e;--accent:#f2808f;--on-accent:#1b1214;--err:#ff8a80;--seed:#ff8b7e;--seed2:#ffa294}}
-.brand{display:flex;align-items:center;gap:10px;margin:0 0 16px}
-.ps-mark{width:40px;height:48px;flex:none}
-.ps-rind{fill:var(--accent)}.ps-rind-line{stroke:var(--accent)}.ps-seed{fill:var(--seed)}.ps-seed2{fill:var(--seed2)}.ps-seed2-line{stroke:var(--seed2)}
-.slogan{margin:-12px 0 18px;color:var(--fg);opacity:.75;font-size:.95rem}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
-main{width:100%;max-width:22rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
-h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
-label{display:block;font-weight:600;margin-bottom:6px}
-input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
-button{margin-top:12px;width:100%;font:inherit;font-weight:600;padding:10px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);cursor:pointer}
-button:disabled{opacity:.6;cursor:progress}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#s{min-height:1.5em;margin:12px 0 0}
-#s.err{color:var(--err)}
-</style>
-</head>
-<body>
-<main>
-<div class="brand"><svg class="ps-mark" viewBox="-136 -200 272 328" aria-hidden="true" focusable="false"><path class="ps-rind" transform="translate(0 -24)" d="M-34,-92 C-38,-112 -58,-126 -78,-130 C-62,-134 -44,-128 -30,-116 C-24,-138 -10,-156 0,-170 C10,-156 24,-138 30,-116 C44,-128 62,-134 78,-130 C58,-126 38,-112 34,-92 Z" fill="#8e0b22"></path><ellipse class="ps-rind-line" rx="120" ry="112" fill="none" stroke="#8e0b22" stroke-width="22"></ellipse><g transform="rotate(-90)"><line class="ps-seed2-line" x2="36" stroke="#e5594e" stroke-width="4" stroke-linecap="round"></line><path class="ps-seed" transform="translate(34 0) scale(.82)" d="M0,-3 C14,-24 48,-26 52,0 C48,26 14,24 0,3 Z" fill="#d9443a"></path></g><g transform="rotate(-28)"><line class="ps-seed2-line" x2="34" stroke="#e5594e" stroke-width="4" stroke-linecap="round"></line><path class="ps-seed2" transform="translate(32 0) scale(.82)" d="M0,-3 C14,-24 48,-26 52,0 C48,26 14,24 0,3 Z" fill="#e5594e"></path></g><g transform="rotate(30)"><line class="ps-seed2-line" x2="34" stroke="#e5594e" stroke-width="4" stroke-linecap="round"></line><path class="ps-seed" transform="translate(32 0) scale(.82)" d="M0,-3 C14,-24 48,-26 52,0 C48,26 14,24 0,3 Z" fill="#d9443a"></path></g><g transform="rotate(90)"><line class="ps-seed2-line" x2="36" stroke="#e5594e" stroke-width="4" stroke-linecap="round"></line><path class="ps-seed2" transform="translate(34 0) scale(.82)" d="M0,-3 C14,-24 48,-26 52,0 C48,26 14,24 0,3 Z" fill="#e5594e"></path></g><g transform="rotate(148)"><line class="ps-seed2-line" x2="34" stroke="#e5594e" stroke-width="4" stroke-linecap="round"></line><path class="ps-seed" transform="translate(32 0) scale(.82)" d="M0,-3 C14,-24 48,-26 52,0 C48,26 14,24 0,3 Z" fill="#d9443a"></path></g><g transform="rotate(200)"><line class="ps-seed2-line" x2="32" stroke="#e5594e" stroke-width="4" stroke-linecap="round"></line><path class="ps-seed2" transform="translate(30 0) scale(.82)" d="M0,-3 C14,-24 48,-26 52,0 C48,26 14,24 0,3 Z" fill="#e5594e"></path></g><circle class="ps-seed2" cx="-46" cy="-50" r="17" fill="#e5594e"></circle><line class="ps-seed2-line" x2="-34" y2="-37" stroke="#e5594e" stroke-width="4" stroke-linecap="round"></line><circle class="ps-seed2" r="19" fill="#e5594e"></circle></svg><h1 id="h">PomSurvey</h1></div>
-<p class="slogan">Research Made Whole.</p>
-<form id="f" method="post" action="">
-<label for="p" id="l">Demo password</label>
-<input id="p" name="password" type="password" autocomplete="current-password" required aria-describedby="s">
-<button id="b" type="submit">Enter</button>
-</form>
-<p id="s" role="status" aria-live="polite"></p>
-<noscript><p>This page needs JavaScript.</p></noscript>
-</main>
-<script>
-(() => {
-  const C = {"api":"https://hqbukqxzrwqxjqaiafre.supabase.co/functions/v1/demo-gate","wait":false,"autoLang":true,"lang":"en","m":{"tr":{"title":"PomSurvey demosu","label":"Demo şifresi","button":"Giriş","wrong":"Şifre yanlış.","limited":"Çok fazla yanlış deneme. Lütfen {m} dakika sonra yeniden deneyin.","creating":"Sunucu açılıyor; bu genellikle 2–5 dakika sürer. Hazır olunca kendiliğinden geçilir.","starting":"Sunucu açılıyor; bu genellikle 2–5 dakika sürer. Hazır olunca kendiliğinden geçilir.","stopping":"Sunucu az önce kapanıyordu; kapanınca yeniden açılacak. Birkaç dakika sürebilir.","ready":"Hazır, yönlendiriliyorsunuz…","expired":"Sürenin dolması nedeniyle şifreyi yeniden girin.","error":"Bir sorun oluştu. Lütfen biraz sonra yeniden deneyin.","failed":"Demo verisi hazırlanamadı. Lütfen daha sonra yeniden deneyin.","noscript":"Bu sayfa JavaScript gerektirir."},"en":{"title":"PomSurvey demo","label":"Demo password","button":"Enter","wrong":"Wrong password.","limited":"Too many wrong attempts. Please try again in {m} minutes.","creating":"Server starting, usually 2–5 minutes. You will be taken in when it is ready.","starting":"Server starting, usually 2–5 minutes. You will be taken in when it is ready.","stopping":"The server was just shutting down; it will start again afterwards. This can take a few minutes.","ready":"Ready, taking you in…","expired":"Time ran out; please enter the password again.","error":"Something went wrong. Please try again shortly.","failed":"The demo data could not be prepared. Please try again later.","noscript":"This page needs JavaScript."}}};
-  let lang = C.lang;
-  if (C.autoLang) {
-    const l = (navigator.languages || [navigator.language || 'en']).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === 'tr' || x === 'en');
-    if (l) lang = l;
-    document.documentElement.lang = lang;
-  }
-  const M = C.m[lang];
-  const $ = (id) => document.getElementById(id);
-  $('t').textContent = M.title; $('l').textContent = M.label; $('b').textContent = M.button;
-  const api = C.api || location.pathname;
-  let gate = '';
-  let timer = 0;
-  const say = (text, err) => { $('s').textContent = text; $('s').className = err ? 'err' : ''; $('p').setAttribute('aria-invalid', err ? 'true' : 'false'); };
-  const busy = (on) => { $('b').disabled = on; $('p').disabled = on; };
-  function show(d) {
-    if (d.url) { say(M.ready); location.replace(d.url); return; }
-    if (d.gate) gate = d.gate;
-    const s = d.state;
-    if (s === 'creating' || s === 'starting' || s === 'stopping') {
-      busy(true); say(M[s]); clearTimeout(timer); timer = setTimeout(poll, 5000); return;
-    }
-    busy(false);
-    if (s === 'wrong' || s === 'expired') { say(M[s], true); $('p').value = ''; $('p').focus(); return; }
-    if (s === 'failed') { say(M.failed, true); return; }
-    if (s === 'limited') { say(M.limited.replace('{m}', String(Math.ceil((d.retryAfter || 600) / 60))), true); return; }
-    say(M.error, true);
-  }
-  async function call(init, query) {
-    try {
-      const res = await fetch(api + (query || ''), Object.assign({ credentials: C.api ? 'omit' : 'same-origin', cache: 'no-store' }, init));
-      show(await res.json().catch(() => ({})));
-    } catch { busy(false); say(M.error, true); }
-  }
-  function poll() {
-    call({ headers: gate ? { 'x-gate-token': gate } : {} }, '?status=1');
-  }
-  $('f').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const password = $('p').value;
-    if (!password) return;
-    busy(true); say('');
-    call({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) });
-  });
-  if (C.wait) { busy(true); poll(); }
-})();
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=https://app.2-29-180-201.sslip.io/demo" />
+    <title>PomSurvey demo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        padding: 16px;
+        background: #f4efe8;
+        color: #221a1c;
+      }
+      a {
+        color: #8e0b22;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #17120f;
+          color: #f3ebec;
+        }
+        a {
+          color: #f2808f;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>The PomSurvey demo has moved. / PomSurvey demosu taşındı.</p>
+      <p>
+        <a href="https://app.2-29-180-201.sslip.io/demo">https://app.2-29-180-201.sslip.io/demo</a>
+      </p>
+    </main>
+  </body>
 </html>
